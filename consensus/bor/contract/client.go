@@ -135,6 +135,10 @@ func (gc *GenesisContractsClient) LastStateId(state *state.StateDB, number uint6
 	}
 
 	ret := new(*big.Int)
+	if len(result) == 0 {
+		zero := big.NewInt(0)
+		return zero, nil
+	}
 	if err := gc.stateReceiverABI.UnpackIntoInterface(ret, method, result); err != nil {
 		return nil, err
 	}
